@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENCYCLOPEDIA OF PLANT EMOTIONS</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #0d0e0c; overflow: hidden; }
+  canvas { display: block; }
+  #stage { position: relative; z-index: 1; }
+  #plant3d { position: fixed; z-index: 0; pointer-events: none; }
+  .hidden-video { position: fixed; left: 0; top: 0; width: 2px; height: 2px; opacity: 0; pointer-events: none; }
+
+  #gui {
+    position: fixed; top: 52px; right: 16px; width: 320px; max-height: calc(100vh - 80px); overflow-y: auto;
+    background: rgba(13,14,12,.94); border: 1px solid #3a3a35; color: #e9e5d9;
+    font: 12px/1.45 "EB Garamond",Georgia,"Songti SC",serif;
+    padding: 0 12px 12px; z-index: 10;
+  }
+  #gui.hidden { display: none; }
+  .gui-head { display: flex; justify-content: space-between; align-items: center; padding: 10px 0 6px; position: sticky; top: 0; background: rgba(13,14,12,.98); }
+  .gui-head button { background: none; border: 0; color: #e9e5d9; font-size: 16px; cursor: pointer; }
+  .gui-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+  .gui-bar button, .gui-bar .btn {
+    background: none; border: 1px solid #5a5a52; color: #e9e5d9; font: inherit; padding: 3px 8px; cursor: pointer;
+  }
+  .gui-bar button:hover, .gui-bar .btn:hover { border-color: #e0533d; }
+  .gui-title { color: #8b887e; font-size: 10px; margin: 12px 0 4px; border-bottom: 1px solid #3a3a35; padding-bottom: 3px; }
+  .gui-row { display: grid; grid-template-columns: 1fr 110px 44px; gap: 6px; align-items: center; margin: 3px 0; }
+  .gui-row label { color: #c9c5b9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gui-row input[type=range] { width: 110px; accent-color: #e0533d; }
+  .gui-row input[type=checkbox] { accent-color: #e0533d; justify-self: start; }
+  .gui-row select { background: #0d0e0c; color: #e9e5d9; border: 1px solid #5a5a52; font: inherit; grid-column: span 2; }
+  .gui-val { color: #8b887e; text-align: right; }
+
+  #folderPick {
+    position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+    background: #0b0c0e; color: #e2e8f2; text-align: center;
+    font: 14px/1.6 "EB Garamond",Georgia,"Songti SC",serif;
+    text-shadow: 0 0 8px rgba(132,186,255,.55);
+  }
+  #folderPick.hidden { display: none; }
+  #folderPick h1 { font-size: 26px; font-weight: 400; letter-spacing: .04em; margin: 0 0 6px; }
+  #folderPick .sub { color: #84baff; }
+  #folderPick .dim { color: #8c98a8; font-size: 11px; }
+  #folderPick label {
+    border: 1px solid #5ca8ff; color: #e2e8f2; padding: 10px 22px; cursor: pointer; letter-spacing: .06em;
+    box-shadow: 0 0 14px rgba(92,168,255,.35);
+  }
+  #folderPick label:hover { background: rgba(92,168,255,.12); }
+</style>
+
+<!-- 界面衬线字体（离线时自动用 Georgia） -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<!-- 开屏备用字体（没有 Medieval Curl 时使用） -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=block">
+<!-- p5.js：优先使用 CDN；离线时把 p5.min.js 放到 lib/ 目录即可 -->
+<script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
+<script>window.p5 || document.write('<script src="lib/p5.min.js"><\/script>');</script>
+
+<script src="config.js?v=20261201d"></script>
+<script src="js/lexicon.js?v=20261201d"></script>
+<script src="js/vision.js?v=20261201d"></script>
+<script src="js/gui.js?v=20261201d"></script>
+<script src="js/plant3d.js?v=20261201r"></script>
+<script src="js/sketch.js?v=20261201s"></script>
+</head>
+<body>
+  <div id="gui" class="hidden"></div>
+  <div id="folderPick" class="hidden">
+    <h1>ENCYCLOPEDIA OF PLANT EMOTIONS</h1>
+    <div class="sub msg">Select the project folder once to load the specimens.<br>请选择一次项目文件夹（plant-emotions）以载入视频。</div>
+    <label>SELECT PROJECT FOLDER · 选择文件夹<input type="file" webkitdirectory directory multiple hidden></label>
+    <div class="dim">The browser only reads the videos you choose here. Nothing is uploaded.<br>视频只在本机浏览器中读取，不会上传。</div>
+  </div>
+</body>
+</html>
